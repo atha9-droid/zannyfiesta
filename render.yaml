@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: techverse-api
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: BRAND_NAME
+        value: TECHVERSE
+      - key: APP_URL
+        value: https://zanfest.netlify.app
+      - key: CORS_ORIGIN
+        value: https://zanfest.netlify.app
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_SSL
+        value: "true"
+      - key: FIREBASE_SERVICE_ACCOUNT_JSON
+        sync: false

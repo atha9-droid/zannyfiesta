@@ -1,0 +1,13 @@
+[build]
+  command = "npm install --include=dev && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Client-side routes should load the React application. API requests are sent
+# directly to the Render backend through VITE_API_BASE_URL.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
